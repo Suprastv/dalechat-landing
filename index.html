@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Descargar Dale Chat Desktop - Versión 2026</title>
+    <link rel="icon" type="image/png" href="https://dalechatea.me/images/logo-50x50.png">
+    
+    <style>
+        :root {
+            --rojo-dale: #d9534f;
+            --azul-dale: #2178B2;
+            --azul-hover: #0056b3;
+            --gris-fondo: #f4f7f6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            /* Reemplazamos el color plano por este patrón de doodles */
+            background-color: #f4f7f6;
+            background-image: 
+                linear-gradient(rgba(244, 247, 246, 0.95), rgba(244, 247, 246, 0.95)), 
+                url('https://www.shutterstock.com/image-vector/social-media-sketch-vector-seamless-600nw-1660950727.jpg'); 
+            background-repeat: repeat;
+            background-size: auto, auto, 400px; /* Ajusta el 400px para que los dibujos sean más grandes o chicos */
+            background-attachment: fixed;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .navbar {
+            background: #363636;
+            padding: 15px 0;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+		.hero h1 {
+			font-size: clamp(2.8rem, 4vw, 3.4rem);
+			font-weight: 700;
+			letter-spacing: -0.6px;
+			color: var(--rojo-dale);
+
+			text-shadow: 1px 2px 2px rgba(0, 0, 0, 0.4);
+			
+
+			animation: fadeInSoft 0.6s ease-out;
+		}
+
+
+		@keyframes fadeInSoft {
+			from {
+				opacity: 0;
+				transform: translateY(6px);
+			}
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #666;
+			text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+/* --- CARACTERÍSTICAS --- */
+        .features {
+            display: grid;
+            /* Mantenemos tu auto-fit pero limitamos a 3 columnas máximo */
+            grid-template-columns: repeat(auto-fit, minmax(250px, 320px)); 
+            gap: 20px;
+            margin: 40px 0;
+            justify-content: center; /* 👈 ESTO centra las tarjetas si no llenan la fila */
+        }
+
+        .feature-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease; /* Cambiado para una transición más suave */
+            border: 1px solid rgba(0,0,0,0.05); /* Borde casi invisible */
+            
+            /* Sombra suave y elegante */
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); 
+        }
+
+        /* Esta clase hará que la 4ta tarjeta ocupe el lugar central en pantallas grandes */
+        @media (min-width: 850px) {
+            .center-card {
+                grid-column: 2; /* 👈 Se posiciona en la columna 2 (el centro) */
+            }
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            /* Sombra más intensa cuando pasas el ratón */
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .feature-card i {
+            font-size: 2rem;
+            color: var(--azul-dale);
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        /* --- BOTÓN PRINCIPAL --- */
+        .download-area {
+            text-align: center;
+            margin: 50px 0;
+            padding: 40px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1); 
+        }
+
+        .main-btn {
+            background-color: var(--azul-dale);
+            color: white;
+            padding: 18px 40px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 50px;
+            display: inline-block;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+			box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3); 
+        }
+
+        .main-btn:hover {
+            background-color: var(--azul-hover);
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(33, 120, 178, 0.4);
+        }
+
+        /* --- POPUP SMARTSCREEN --- */
+        .popup {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .popup-content {
+            background: white;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 15px;
+            padding: 30px;
+            position: relative;
+            text-align: center;
+        }
+
+        .smart-gif {
+            width: 100%;
+            border-radius: 8px;
+            border: 2px solid #ddd;
+            margin: 20px 0;
+        }
+
+        .instruction-box {
+            text-align: left;
+            background: #fff5f5;
+            padding: 15px;
+            border-left: 5px solid var(--rojo-dale);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .close-x {
+            position: absolute;
+            top: 15px; right: 15px;
+            cursor: pointer; font-size: 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+            font-size: 0.8rem;
+        }
+		/* Estilos para el nuevo Popup */
+		.close-btn {
+			position: absolute;
+			top: 12px;
+			right: 12px;
+			width: 34px;
+			height: 34px;
+			background: rgba(0,0,0,0.05);
+			color: #333;
+			border: none;
+			border-radius: 50%;
+			font-size: 18px;
+			font-weight: bold;
+			cursor: pointer;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			transition: all 0.2s ease;
+			z-index: 10;
+		}
+
+		.close-btn:hover {
+			background: rgba(217, 83, 79, 0.2);
+			color: #d9534f;
+			transform: scale(1.05);
+		}
+
+		.titleConnect {
+			font-size: 24px;
+			color: #d9534f;
+			margin-bottom: 20px;
+			font-weight: 300;
+		}
+
+		.popup-footer {
+			font-size: 11px;
+			color: #777;
+			margin-top: 15px;
+			text-align: justify;
+		}
+		.btn-entendido {
+			background-color: #28a745;
+			color: white;
+			padding: 10px 20px;
+			font-size: 1rem;
+			font-weight: bold;
+			text-decoration: none;
+			border-radius: 4px;
+			display: inline-block;
+			cursor: pointer;
+			border: none;
+			transition: background-color 0.2s ease, box-shadow 0.2s ease;
+		}
+
+		.btn-entendido:hover {
+			background-color: #218838;
+			box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+		}
+
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <img src="https://dalechatea.me/images/logo-50x50.png" width="40" alt="Logo">
+</nav>
+
+<div class="container">
+	<section class="hero">
+		<span style="background: rgba(217, 83, 79, 0.1); color: var(--rojo-dale); padding: 5px 15px; border-radius: 20px; font-size: 0.75rem; font-weight: bold; text-transform: uppercase; letter-spacing: 1px;">
+			🚀 Disponible para Windows 7, 10 y 11
+		</span>
+
+		<h1>Dale Chat Desktop</h1>
+		
+		<p style="max-width: 700px; margin: 0 auto 25px auto;">
+			La experiencia de chat más rápida y completa, ahora en tu <b>PC</b>. 
+			Disfruta de una interfaz optimizada, sin las distracciones ni limitaciones del navegador ni políticas de privacidad.
+		</p>
+
+		<div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-bottom: 30px; font-size: 0.9rem; color: #555;">
+			<span>✅ <b>Sin publicidad</b> de navegador</span>
+			<span>✅ <b>Video HD</b> en videollamadas</span>
+			<span>✅ <b>Privacidad</b> mejorada</span>
+		</div>
+	</section>
+
+    <section class="features">
+        <div class="feature-card">
+            <i>🚀</i>
+            <h3>Más Rápido</h3>
+            <p>Optimizado para Windows, carga las salas de inmediato.</p>
+        </div>
+        <div class="feature-card">
+            <i>🎥</i>
+            <h3>Multimedia Pro</h3>
+            <p>Sube y reproduce videos directamente sin limitaciones de navegador.</p>
+        </div>
+        <div class="feature-card">
+            <i>🔔</i>
+            <h3>Notificaciones</h3>
+            <p>Entérate al instante cuando alguien te escribe un mensaje privado.</p>
+        </div>
+        
+        <div class="feature-card center-card">
+            <i>💻👁️‍🗨</i>
+            <h3>Videollamadas</h3>
+            <p>Nueva integración para realizar llamadas de video privadas entre usuarios.</p>
+        </div>
+    </section>
+	
+	<section style="display: flex; justify-content: center; flex-wrap: wrap; gap: 40px; margin: 60px 0; text-align: center;">
+		<div>
+			<h2 style="color: var(--azul-dale); margin: 0; font-size: 2.5rem; text-shadow: 1px 1px 3px rgba(0,0,0,0.1);">221</h2>
+			<p style="margin: 0; color: #555; font-weight: bold; font-size: 0.9rem; text-transform: uppercase;">Usuarios Desktop</p>
+		</div>
+		<div style="border-left: 2px solid #ddd; padding-left: 40px;">
+			<h2 style="color: var(--azul-dale); margin: 0; font-size: 2.5rem; text-shadow: 1px 1px 3px rgba(0,0,0,0.1);">100%</h2>
+			<p style="margin: 0; color: #555; font-weight: bold; font-size: 0.9rem; text-transform: uppercase;">Gratuito (Libre de Anuncios)</p>
+		</div>
+		<div style="border-left: 2px solid #ddd; padding-left: 40px;">
+			<h2 style="color: var(--azul-dale); margin: 0; font-size: 2.5rem; text-shadow: 1px 1px 3px rgba(0,0,0,0.1);">24/7</h2>
+			<p style="margin: 0; color: #555; font-weight: bold; font-size: 0.9rem; text-transform: uppercase;">Conexión</p>
+		</div>
+	</section>
+
+    <section class="download-area">
+        <h2>¿Listo para empezar?</h2>
+        <p>Versión oficial segura para Windows 7, 10 y 11.</p>
+        <br>
+        <button class="main-btn" onclick="abrirTutorial()">
+            📥 DESCARGAR PARA WINDOWS
+        </button>
+        <p style="margin-top:15px; font-size: 0.8rem; color: #999;">Archivo: DaleChatDesktop_Setup.exe (27MB)</p>
+    </section>
+</div>
+
+<div id="smartPopup" class="popup">
+    <div class="popup-content" style="max-width: 500px;">
+        <button class="close-btn" onclick="cerrarTutorial()" type="button">✕</button>
+        
+        <h1 class="titleConnect" style="display: block; font-size: 22px; border-bottom: 1px solid #eee; padding-bottom: 10px; margin-top: 10px;">
+            <img width="30" height="30" src="https://dalechatea.me/images/logo-50x50.png" alt="Logo">
+            Instalación Segura
+        </h1>
+
+        <p style="font-size: 14px; color: #444; padding: 0 15px;">
+            Al ser software nuevo, Windows mostrará una alerta de <b>SmartScreen</b>. Sigue estos pasos para completar la instalación:
+        </p>
+
+        <div style="background: #eee; border-radius: 8px; margin: 15px 0; overflow: hidden; border: 2px solid #ddd;">
+            <img src="Animationz.gif" alt="Guía SmartScreen" style="width: 100%; display: block;">
+        </div>
+
+        <div style="text-align: left; font-size: 13px; background: #f1f1f1; padding: 15px; border-radius: 8px; margin-bottom: 15px; border-left: 4px solid #d9534f;">
+            1. Haz clic en <b>"Más información"</b>.<br>
+            2. Pulsa el botón <b>"Ejecutar de todas formas"</b>.
+        </div>
+
+        <a href="https://github.com/Suprastv/suprastvhok/releases/download/ISSSETUP/DaleChatDesktop_Setup.exe" 
+           class="btn-entendido" 
+           download 
+           onclick="forzarDescargaReal(event, this)"
+           style="display: inline-block; width: 90%; background: #28a745; text-decoration: none; color: white; padding: 15px;">
+            ✅ Entendido, descargar ahora
+        </a>
+
+        <div class="popup-footer" style="padding: 15px; line-height: 1.4; background: #fafafa; border-radius: 8px; margin-top: 15px;">
+            Windows SmartScreen protege tu PC bloqueando por defecto cualquier programa de desarrolladores que aún no 
+            han invertido miles de dólares en costosos certificados de seguridad. Esto no significa que Dale Chat sea 
+            peligroso, sino que aún no hemos ganado la "reputación" masiva que Microsoft requiere.
+        </div>
+    </div>
+</div>
+
+<footer>
+    © 2026 Dale Chat Desktop 
+</footer>
+
+<script>
+    const popup = document.getElementById('smartPopup');
+
+    function abrirTutorial() {
+        popup.style.display = 'flex';
+    }
+
+    function cerrarTutorial() {
+        // Un pequeño delay antes de cerrar para asegurar que la descarga inicie
+        setTimeout(() => {
+            popup.style.display = 'none';
+        }, 500);
+    }
+
+    // Cerrar si hace clic fuera del cuadro blanco
+    window.onclick = function(event) {
+        if (event.target == popup) {
+            cerrarTutorial();
+        }
+    }
+</script>
+
+</body>
+</html>
